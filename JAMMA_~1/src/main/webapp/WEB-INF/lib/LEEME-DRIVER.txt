@@ -1,0 +1,65 @@
+====================================================================
+ LEEME — DRIVER JDBC DE ORACLE (ojdbc8.jar)
+ JAMMA Airlines — Proyecto Final Programación de Software II
+====================================================================
+
+Esta carpeta (WebContent/WEB-INF/lib) debe contener el archivo:
+
+    ojdbc8.jar
+
+El driver NO se incluye en este ZIP porque es un binario propiedad
+de Oracle y su licencia pide descargarlo de fuentes oficiales.
+Sin ese archivo, la aplicación compila pero al ejecutar mostrará:
+
+    java.lang.ClassNotFoundException: oracle.jdbc.OracleDriver
+
+--------------------------------------------------------------------
+ 1. DE DÓNDE DESCARGARLO (fuentes oficiales)
+--------------------------------------------------------------------
+Opción A — Página de Oracle (requiere cuenta gratuita):
+    Buscar en Google: "Oracle JDBC driver downloads"
+    (página oficial: oracle.com > Database > JDBC Downloads)
+    Descargar "ojdbc8.jar" (certificado para Java 8 y superiores;
+    funciona con Oracle Database 11g R2, 12c, 18c, 19c y 21c).
+
+Opción B — Maven Central (sin cuenta):
+    Buscar en Google: "maven central ojdbc8"
+    Grupo/artefacto:  com.oracle.database.jdbc : ojdbc8
+    Descargar el .jar de la versión más reciente (por ejemplo
+    la serie 21.x o 19.x).
+
+NOTA DE VERACIDAD: los nombres de grupo/artefacto y las páginas
+indicadas son las fuentes oficiales estándar de este driver;
+verifica la versión exacta disponible al momento de descargar,
+porque Oracle publica actualizaciones periódicamente.
+
+--------------------------------------------------------------------
+ 2. DÓNDE COLOCARLO
+--------------------------------------------------------------------
+Copiar ojdbc8.jar EXACTAMENTE en esta carpeta:
+
+    JammaAirlines/WebContent/WEB-INF/lib/ojdbc8.jar
+
+Todo .jar dentro de WEB-INF/lib entra automáticamente al classpath
+de la aplicación cuando Tomcat la despliega. No hay que configurar
+nada más para la ejecución en el servidor.
+
+--------------------------------------------------------------------
+ 3. PARA QUE ECLIPSE COMPILE SIN ERRORES (opcional pero recomendado)
+--------------------------------------------------------------------
+En proyectos "Dynamic Web Project", Eclipse suele tomar WEB-INF/lib
+automáticamente. Si aun así marca error en ConexionOracle.java o
+quieres ejecutar su main() de prueba:
+
+    Clic derecho al proyecto > Build Path > Configure Build Path...
+    > pestaña Libraries > Add JARs... > seleccionar
+    JammaAirlines/WebContent/WEB-INF/lib/ojdbc8.jar > Apply and Close
+
+--------------------------------------------------------------------
+ 4. VERIFICACIÓN RÁPIDA
+--------------------------------------------------------------------
+1) Abrir src/modelo/ConexionOracle.java
+2) Clic derecho > Run As > Java Application
+3) Si el driver y los datos de conexión están bien, en la consola
+   de Eclipse aparece:  "CONEXION EXITOSA a Oracle."
+====================================================================

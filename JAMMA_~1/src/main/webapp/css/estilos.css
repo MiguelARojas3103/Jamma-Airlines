@@ -1,0 +1,581 @@
+/* ===================================================
+   JAMMA AIRLINES — Estilos principales (v2)
+   Paleta extraída del logo oficial:
+     Azul marino:  #1e2d6b  (texto JAMMA AIRLINES)
+     Teal/cian:    #1abcb8  (ave y acento)
+     Azul medio:   #2a5ba8  (arcos del logo)
+     Fondo:        #f5f7fa
+   Programación de Software II — UTP
+   Grupo 4: Velásquez, Roca, Barría, Rojas, Gálvez
+   =================================================== */
+
+/* --- Variables de color y fuentes --- */
+:root {
+    --marino:        #1e2d6b;   /* azul marino del logo */
+    --teal:          #1abcb8;   /* cian/teal del ave */
+    --teal-oscuro:   #13918e;   /* teal para hover */
+    --azul:          #2a5ba8;   /* azul medio de los arcos */
+    --blanco:        #ffffff;
+    --fondo:         #f5f7fa;   /* gris muy claro */
+    --borde:         #dce3ed;
+    --texto:         #2c3345;   /* casi negro azulado */
+    --texto-suave:   #5a6478;   /* gris azulado para labels */
+    --rojo:          #c0392b;
+    --verde:         #1e8c5a;
+}
+
+/* --- Reset básico --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- Tipografía ---
+   Títulos: Georgia (serif, clásico)
+   Cuerpo:  Arial
+   Formularios: Trebuchet MS (diferente al body, como pide el proyecto)
+   Color de formularios diferente al body: var(--marino)
+*/
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    background-color: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--marino);
+}
+
+h1 { font-size: 1.75em; margin-bottom: 12px; }
+h2 { font-size: 1.35em; margin-bottom: 10px; }
+h3 { font-size: 1.1em;  margin-bottom: 8px;  }
+
+/* --- HEADER / BANNER --- */
+header {
+    background-color: var(--marino);
+    color: var(--blanco);
+    padding: 0 32px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--teal);
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Círculo con iniciales en lugar del logo real */
+.header-logo .icono-logo {
+    width: 42px;
+    height: 42px;
+    background-color: var(--teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 1em;
+    color: var(--marino);
+    flex-shrink: 0;
+}
+
+.header-logo .nombre-aerolinea {
+    font-family: Georgia, serif;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--blanco);
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+.header-logo .slogan {
+    font-size: 0.72em;
+    color: var(--teal);
+    letter-spacing: 0.5px;
+}
+
+/* Iconos lado derecho del header */
+.header-iconos {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-iconos a {
+    color: #a8b8d0;
+    text-decoration: none;
+    font-size: 0.82em;
+    transition: color 0.2s;
+}
+
+.header-iconos a:hover {
+    color: var(--teal);
+}
+
+/* Usuario en sesión */
+.usuario-sesion {
+    font-size: 0.82em;
+    color: var(--teal);
+    padding: 4px 10px;
+    border: 1px solid var(--teal-oscuro);
+    border-radius: 12px;
+}
+
+/* --- BARRA DE NAVEGACIÓN --- */
+nav {
+    background-color: #16245a;   /* marino ligeramente más oscuro */
+    padding: 0 32px;
+    border-bottom: 1px solid #0f1a45;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    display: block;
+    padding: 11px 15px;
+    color: #9aaec8;
+    text-decoration: none;
+    font-size: 0.875em;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+nav ul li a:hover,
+nav ul li a.activo {
+    color: var(--blanco);
+    border-bottom-color: var(--teal);
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+main {
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 0 24px;
+}
+
+/* --- SECCIONES --- */
+section {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 5px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+}
+
+section h2 {
+    border-bottom: 2px solid var(--borde);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+}
+
+/* Línea de acento teal en el borde superior de cada sección */
+section {
+    border-top: 3px solid var(--teal);
+}
+
+/* --- FORMULARIOS ---
+   Tipografía diferente al body (Trebuchet MS)
+   Color diferente al body (var(--marino))
+   Como exigen las instrucciones del proyecto
+*/
+form, .formulario {
+    font-family: 'Trebuchet MS', Tahoma, sans-serif;
+    color: var(--marino);
+}
+
+.form-grupo {
+    margin-bottom: 16px;
+}
+
+.form-grupo label {
+    display: block;
+    font-size: 0.82em;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--marino);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    font-family: 'Trebuchet MS', Tahoma, sans-serif;
+    font-size: 0.9em;
+    color: var(--texto);
+    background-color: #fbfcfe;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-grupo input:focus,
+.form-grupo select:focus,
+.form-grupo textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(26, 188, 184, 0.12);
+    background-color: var(--blanco);
+}
+
+/* Layouts de formulario */
+.form-fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-fila-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+/* --- BOTONES --- */
+.btn {
+    display: inline-block;
+    padding: 9px 22px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.875em;
+    font-family: 'Trebuchet MS', Tahoma, sans-serif;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s, opacity 0.2s;
+    letter-spacing: 0.3px;
+}
+
+.btn-primario {
+    background-color: var(--teal);
+    color: var(--marino);
+}
+.btn-primario:hover {
+    background-color: var(--teal-oscuro);
+    color: var(--blanco);
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--marino);
+    border: 1px solid var(--marino);
+}
+.btn-secundario:hover {
+    background-color: var(--marino);
+    color: var(--blanco);
+}
+
+.btn-peligro {
+    background-color: var(--rojo);
+    color: var(--blanco);
+}
+.btn-peligro:hover { opacity: 0.85; }
+
+.btn-bloque {
+    width: 100%;
+    text-align: center;
+    padding: 11px;
+}
+
+/* --- TABLAS --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875em;
+    margin-top: 12px;
+}
+
+table thead {
+    background-color: var(--marino);
+    color: var(--blanco);
+}
+
+table thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'Trebuchet MS', Tahoma, sans-serif;
+    font-weight: bold;
+    font-size: 0.82em;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+table tbody tr {
+    border-bottom: 1px solid var(--borde);
+    transition: background-color 0.15s;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f8fafd;
+}
+
+table tbody tr:hover {
+    background-color: #edf3fb;
+}
+
+table tbody td {
+    padding: 9px 14px;
+    color: var(--texto-suave);
+}
+
+/* --- MENSAJES --- */
+.mensaje-ok,
+.mensaje-exito {
+    background-color: #eaf7f1;
+    border-left: 4px solid var(--verde);
+    padding: 10px 16px;
+    border-radius: 4px;
+    color: #155a38;
+    margin-bottom: 16px;
+    font-family: 'Trebuchet MS', Tahoma, sans-serif;
+    font-size: 0.9em;
+}
+
+.mensaje-error {
+    background-color: #fdf0ef;
+    border-left: 4px solid var(--rojo);
+    padding: 10px 16px;
+    border-radius: 4px;
+    color: var(--rojo);
+    margin-bottom: 16px;
+    font-family: 'Trebuchet MS', Tahoma, sans-serif;
+    font-size: 0.9em;
+}
+
+/* --- TARJETAS (noticias, integrantes) --- */
+.tarjetas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 16px;
+}
+
+.tarjeta {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 5px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+.tarjeta:hover {
+    box-shadow: 0 4px 16px rgba(30, 45, 107, 0.1);
+}
+
+.tarjeta-imagen-placeholder {
+    width: 100%;
+    height: 140px;
+    background-color: #dce8f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8a9bb5;
+    font-size: 0.8em;
+}
+
+.tarjeta-cuerpo {
+    padding: 16px;
+}
+
+.tarjeta-cuerpo h3 {
+    margin-bottom: 6px;
+    font-size: 1em;
+}
+
+.tarjeta-cuerpo p {
+    font-size: 0.85em;
+    color: var(--texto-suave);
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.tarjeta-cuerpo a {
+    color: var(--teal-oscuro);
+    font-size: 0.85em;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.tarjeta-cuerpo a:hover {
+    text-decoration: underline;
+}
+
+/* --- TARJETAS ESTADÍSTICAS (reportes) --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background-color: var(--marino);
+    color: var(--blanco);
+    border-radius: 5px;
+    padding: 20px 16px;
+    text-align: center;
+    border-top: 3px solid var(--teal);
+}
+
+.stat-card .stat-numero {
+    font-size: 2em;
+    font-family: Georgia, serif;
+    color: var(--teal);
+    display: block;
+    line-height: 1.1;
+}
+
+.stat-card .stat-etiqueta {
+    font-size: 0.78em;
+    color: #9aaec8;
+    margin-top: 6px;
+    display: block;
+}
+
+/* --- PESTAÑAS (tabs) --- */
+.tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 22px;
+    border-bottom: 2px solid var(--borde);
+}
+
+.tab {
+    padding: 9px 20px;
+    cursor: pointer;
+    font-family: 'Trebuchet MS', Tahoma, sans-serif;
+    font-size: 0.875em;
+    color: var(--texto-suave);
+    border: none;
+    background: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.tab:hover { color: var(--marino); }
+
+.tab.activo {
+    color: var(--teal-oscuro);
+    border-bottom-color: var(--teal);
+    font-weight: bold;
+}
+
+.tab-contenido { display: none; }
+.tab-contenido.activo { display: block; }
+
+/* --- HERO (home) --- */
+.hero {
+    background: linear-gradient(135deg, var(--marino) 0%, #16245a 60%, #1a3a7a 100%);
+    color: var(--blanco);
+    padding: 40px 32px;
+    text-align: center;
+    border-radius: 5px;
+    margin-bottom: 22px;
+    border-top: 3px solid var(--teal);
+}
+
+.hero h1 {
+    color: var(--teal);
+    font-size: 1.9em;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    color: #9aaec8;
+    font-size: 1em;
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: var(--marino);
+    color: #9aaec8;
+    padding: 22px 32px;
+    border-top: 3px solid var(--teal);
+    margin-top: 40px;
+}
+
+.footer-interno {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.footer-nav a {
+    color: #9aaec8;
+    text-decoration: none;
+    font-size: 0.82em;
+    transition: color 0.2s;
+}
+
+.footer-nav a:hover { color: var(--teal); }
+
+.footer-copyright {
+    font-size: 0.76em;
+    color: #5a6e8a;
+}
+
+.footer-logout a {
+    color: #e07070;
+    text-decoration: none;
+    font-size: 0.82em;
+}
+
+.footer-logout a:hover { text-decoration: underline; }
+
+/* --- UTILIDADES --- */
+.texto-centro { text-align: center; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-16 { margin-bottom: 16px; }
+.oculto { display: none; }
+
+/* --- FIX: tabla dentro de sección con border-top no duplica borde --- */
+section > table:first-child {
+    margin-top: 0;
+}
+
+/* --- FIX: botones pequeños dentro de tablas no se ven aplastados --- */
+table .btn {
+    padding: 4px 10px;
+    font-size: 0.78em;
+}
+
+/* --- FIX: readonly inputs visualmente distintos --- */
+input[readonly] {
+    background-color: #f0f4f8 !important;
+    color: var(--texto-suave) !important;
+    cursor: default;
+}
+
+/* --- FIX: select con flecha visible en todos los navegadores --- */
+select {
+    appearance: auto;
+}
